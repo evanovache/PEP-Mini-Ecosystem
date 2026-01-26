@@ -1,5 +1,7 @@
 package com.etz.fundgate;
 
-public class FundgateClient {
-    
+import com.etz.model.TransactionRequest;
+
+public interface FundgateClient {
+    void process(TransactionRequest request);
 }

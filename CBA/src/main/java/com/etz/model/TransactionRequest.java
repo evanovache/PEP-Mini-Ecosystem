@@ -2,10 +2,12 @@ package com.etz.model;
 
 public class TransactionRequest {
     
-    private final long merchantId;
-    private final TransactionType transactionType;
-    private final double amount;
+    private long merchantId;
+    private TransactionType transactionType;
+    private double amount;
 
+    public TransactionRequest() {}
+    
     public TransactionRequest(long merchantId, 
                              TransactionType transactionType,
                              double amount) {
@@ -24,5 +26,17 @@ public class TransactionRequest {
 
     public double getAmount() {
         return amount;
-    }    
+    }   
+    
+    public void setMerchantId(int merchantId) {
+        this.merchantId = merchantId;
+    }
+
+    public void setTransactionType(TransactionType transactionType) {
+        this.transactionType = transactionType;
+    }
+
+    public void setAmount(double amount) {
+        this.amount = amount;
+    }
 }

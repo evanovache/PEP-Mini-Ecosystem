@@ -51,14 +51,14 @@ public class PolicyEnforcer {
                 if(!rs.next()) {
                     
                     throw new IllegalStateException(
-                        "No active policy found for this transaction"
+                        "Transaction failed"
                     );
                 }
 
                 boolean allowed = rs.getBoolean("is_allowed");
             
                 if (!allowed) {
-                    throw new IllegalStateException("Policy denied");
+                    throw new IllegalStateException("Transaction failed");
                 }
             }            
 

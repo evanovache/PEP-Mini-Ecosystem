@@ -1,0 +1,18 @@
+package com.etz.resource;
+
+import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.ext.ExceptionMapper;
+import jakarta.ws.rs.ext.Provider;
+
+
+@Provider
+public class IllegalStateMapper 
+    implements ExceptionMapper<IllegalStateException> {
+
+    @Override 
+    public Response toResponse(IllegalStateException e) {
+        return Response.status(Response.Status.FORBIDDEN)
+                       .entity(new MessageResponse(e.getMessage()))
+                       .build();
+    }
+}

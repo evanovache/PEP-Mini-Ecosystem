@@ -4,7 +4,7 @@ import javax.naming.NamingException;
 
 import com.etz.cba.CbaService;
 import com.etz.db.ConnectionFactory;
-import com.etz.fundgate.FakeFundgateClient;
+import com.etz.fundgate.HttpFundgateClient;
 import com.etz.fundgate.FundgateClient;
 import com.etz.model.TransactionRequest;
 import com.etz.model.TransactionType;
@@ -16,11 +16,11 @@ public class Main {
 
         PolicyEnforcer policyEnforcer = new PolicyEnforcer(new ConnectionFactory());
 
-        FundgateClient fundgateClient = new FakeFundgateClient();
+        FundgateClient fundgateClient = new HttpFundgateClient("http://localhost:8080/fundgate/api");
 
         CbaService cbaService = new CbaService(policyEnforcer, fundgateClient);
 
-        TransactionRequest request = new TransactionRequest(1L, TransactionType.VAS, 100.0);
+        TransactionRequest request = new TransactionRequest(1, TransactionType.VAS, 100.0);
 
         cbaService.process(request);
     }

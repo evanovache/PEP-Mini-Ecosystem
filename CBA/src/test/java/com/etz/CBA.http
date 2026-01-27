@@ -1,0 +1,16 @@
+@host = http://localhost:8080/CBA/api
+@source = /transact
+GET http://localhost:8080/fundgate/api/process?merchantId=1&service=VAS
+
+###
+
+POST {{host}}{{source}}
+Content-Type: application/json 
+
+{
+    "merchantId": 1,
+    "transactionType": "VAS",
+    "amount": 100
+}
+
+###

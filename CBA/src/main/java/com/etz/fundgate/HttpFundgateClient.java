@@ -33,7 +33,10 @@ public class HttpFundgateClient implements FundgateClient {
             HttpResponse<String> response = httpClient.send(httpRequest, 
                                         HttpResponse.BodyHandlers.ofString());
             
-            return new FundgateResponse(response.statusCode(), response.body()); 
+            if (response.statusCode() == 404) 
+                throw new APICallException("Fundgate call failed");
+            
+            return new FundgateResponse(response.statusCode(), response.body());    
 
         } catch (Exception e) {
             throw new APICallException("Fundgate call failed");

@@ -1,13 +1,9 @@
 package com.etz.resource;
 
 import com.etz.cba.CbaService;
-import com.etz.db.ConnectionFactory;
-import com.etz.fundgate.FundgateClient;
-import com.etz.fundgate.HttpFundgateClient;
 import com.etz.model.TransactionRequest;
-import com.etz.model.TransactionType;
-import com.etz.policy.PolicyEnforcer;
 
+import jakarta.inject.Inject;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
@@ -20,9 +16,8 @@ import jakarta.ws.rs.core.Response;
 @Consumes(MediaType.APPLICATION_JSON)
 public class Transaction {
 
-    PolicyEnforcer policyEnforcer = new PolicyEnforcer(new ConnectionFactory());
-    FundgateClient fundgateClient = new HttpFundgateClient("http://localhost:8080/fundgate/api");
-    CbaService cbaService = new CbaService(policyEnforcer, fundgateClient);
+    @Inject
+    private CbaService cbaService;
     
     @POST
     public Response process(TransactionRequest request) {

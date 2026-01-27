@@ -4,16 +4,18 @@ import com.etz.fundgate.FundgateClient;
 import com.etz.model.TransactionRequest;
 import com.etz.policy.PolicyEnforcer;
 
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+
+
+@ApplicationScoped
 public class CbaService {
     
-    private final PolicyEnforcer policyEnforcer;
-    private final FundgateClient fundgateClient;
+    @Inject
+    private PolicyEnforcer policyEnforcer;
 
-    public CbaService (PolicyEnforcer policyEnforcer, 
-                       FundgateClient fundgateClient) {
-        this.policyEnforcer = policyEnforcer;
-        this.fundgateClient = fundgateClient;
-    }
+    @Inject 
+    private FundgateClient fundgateClient;
 
     public void process (TransactionRequest request) {
         policyEnforcer.enforce(request);

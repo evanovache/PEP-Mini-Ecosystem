@@ -5,17 +5,17 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 
+import com.etz.fundgate.exception.APICallException;
 import com.etz.model.TransactionRequest;
 
+import jakarta.enterprise.context.ApplicationScoped;
+
+
+@ApplicationScoped
 public class HttpFundgateClient implements FundgateClient {
     
-    private final HttpClient httpClient;
-    private final String fundgateBaseUrl;
-
-    public HttpFundgateClient(String fundgateBaseUrl) {
-        this.httpClient = HttpClient.newHttpClient();
-        this.fundgateBaseUrl = fundgateBaseUrl;
-    }
+    private final HttpClient httpClient = HttpClient.newHttpClient();
+    private final String fundgateBaseUrl = "http://localhost:8080/fundgate/api";
 
     @Override 
     public FundgateResponse process(TransactionRequest request) {
@@ -36,7 +36,7 @@ public class HttpFundgateClient implements FundgateClient {
             return new FundgateResponse(response.statusCode(), response.body()); 
 
         } catch (Exception e) {
-            throw new RuntimeException("Fundgate call failed", e);
+            throw new APICallException("Fundgate call failed");
         }
     }
 }

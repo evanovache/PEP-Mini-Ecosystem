@@ -5,26 +5,19 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-// import javax.sql.DataSource;
+import javax.sql.DataSource;
 
-import com.etz.db.ConnectionFactory;
 import com.etz.model.TransactionRequest;
 
-// import jakarta.annotation.Resource;
+import jakarta.annotation.Resource;
 import jakarta.enterprise.context.ApplicationScoped;
 
 
 @ApplicationScoped
 public class PolicyEnforcer {
     
-    // @Resource(lookup = "java:/jdbc/policies")
-    // private final DataSource dataSource;
-
-    private final ConnectionFactory dataSource;
-
-    public PolicyEnforcer(ConnectionFactory dataSource) {
-        this.dataSource = dataSource;
-    }
+    @Resource(lookup = "java:/jdbc/policies")
+    private DataSource dataSource;
 
    public void enforce(TransactionRequest request) {
     

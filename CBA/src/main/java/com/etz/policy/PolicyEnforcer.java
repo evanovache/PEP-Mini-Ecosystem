@@ -26,11 +26,7 @@ public class PolicyEnforcer {
             FROM policies p
             JOIN services s ON s.service_id = p.service_id
             WHERE p.merchant_id = ?
-                AND s.service_code = ?
-                AND p.effective_from <= NOW()
-                AND (p.effective_to IS NULL OR p.effective_to >= NOW())
-            ORDER BY p.created_at DESC
-            LIMIT 1               
+                AND s.service_code = ?              
             """;
 
     try (Connection conn = dataSource.getConnection();

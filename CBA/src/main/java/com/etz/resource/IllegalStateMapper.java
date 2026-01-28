@@ -13,7 +13,7 @@ public class IllegalStateMapper
 
     @Override 
     public Response toResponse(IllegalStateException e) {
-        return Response.status(Response.Status.FORBIDDEN)
+        return Response.status(Response.Status.FORBIDDEN) // Should be OK
                        .entity(new ErrorResponse(e.getMessage()))
                        .build();
     }

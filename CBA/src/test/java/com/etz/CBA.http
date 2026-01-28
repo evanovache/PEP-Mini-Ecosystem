@@ -8,7 +8,7 @@ POST {{host}}{{source}}
 Content-Type: application/json 
 
 {
-    "merchantId": 1,
+    "merchantId": 2,
     "transactionType": "VAS",
     "amount": 100
 }

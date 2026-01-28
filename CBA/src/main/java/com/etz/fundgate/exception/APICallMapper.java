@@ -1,6 +1,6 @@
 package com.etz.fundgate.exception;
 
-import com.etz.resource.MessageResponse;
+import com.etz.dto.ErrorResponse;
 
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.ExceptionMapper;
@@ -14,7 +14,7 @@ public class APICallMapper
     @Override
     public Response toResponse(APICallException e) {
         return Response.status(Response.Status.FORBIDDEN)
-                       .entity(new MessageResponse(e.getMessage()))
+                       .entity(new ErrorResponse(e.getMessage()))
                        .build();
     }
     

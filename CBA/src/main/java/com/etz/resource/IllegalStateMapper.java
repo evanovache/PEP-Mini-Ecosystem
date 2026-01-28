@@ -1,5 +1,7 @@
 package com.etz.resource;
 
+import com.etz.dto.ErrorResponse;
+
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.ExceptionMapper;
 import jakarta.ws.rs.ext.Provider;
@@ -12,7 +14,7 @@ public class IllegalStateMapper
     @Override 
     public Response toResponse(IllegalStateException e) {
         return Response.status(Response.Status.FORBIDDEN)
-                       .entity(new MessageResponse(e.getMessage()))
+                       .entity(new ErrorResponse(e.getMessage()))
                        .build();
     }
 }

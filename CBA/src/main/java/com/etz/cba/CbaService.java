@@ -1,6 +1,7 @@
 package com.etz.cba;
 
 import com.etz.fundgate.FundgateClient;
+import com.etz.fundgate.FundgateResponse;
 import com.etz.model.TransactionRequest;
 import com.etz.policy.PolicyEnforcer;
 
@@ -17,8 +18,8 @@ public class CbaService {
     @Inject 
     private FundgateClient fundgateClient;
 
-    public void process (TransactionRequest request) {
+    public FundgateResponse process (TransactionRequest request) {
         policyEnforcer.enforce(request);
-        fundgateClient.process(request);
+        return fundgateClient.forwardRequest(request);
     }
 }

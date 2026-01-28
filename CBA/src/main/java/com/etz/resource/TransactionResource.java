@@ -1,6 +1,7 @@
 package com.etz.resource;
 
 import com.etz.cba.CbaService;
+import com.etz.fundgate.FundgateResponse;
 import com.etz.model.TransactionRequest;
 
 import jakarta.inject.Inject;
@@ -14,17 +15,18 @@ import jakarta.ws.rs.core.Response;
 @Path("/transact")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
-public class Transaction {
+public class TransactionResource {
 
     @Inject
     private CbaService cbaService;
     
     @POST
     public Response process(TransactionRequest request) {
-            cbaService.process(request);
+            
+        FundgateResponse res = cbaService.process(request);
         
-        return Response.status(Response.Status.OK)
-                       .entity(new MessageResponse("Transaction Successful"))
+        return Response.status(res.getStatusCode())
+                       .entity(res.getPayload())
                        .build();
     }
 }

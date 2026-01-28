@@ -1,12 +1,12 @@
-package com.etz.resource;
+package com.etz.dto;
 
-public class MessageResponse {
+public class Payload {
     
     private String message;
 
-    public MessageResponse() {}
+    public Payload() {}
 
-    public MessageResponse(String message) {
+    public Payload(String message) {
         this.message = message;
     }
 

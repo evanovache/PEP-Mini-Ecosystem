@@ -1,20 +1,22 @@
 package com.etz.fundgate;
 
+import com.etz.dto.Payload;
+
 public class FundgateResponse {
     
     private final int statusCode;
-    private final String body;
+    private final Payload payload;
 
-    public FundgateResponse(int statusCode, String body) {
+    public FundgateResponse(int statusCode, Payload payload) {
         this.statusCode = statusCode;
-        this.body = body;
+        this.payload = payload;
     }
 
     public int getStatusCode() {
         return statusCode;
     }
 
-    public String getBody() {
-        return body;
+    public Payload getPayload() {
+        return payload;
     }
 }

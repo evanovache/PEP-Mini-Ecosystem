@@ -5,7 +5,13 @@ POST {{url}}/add
 Content-Type: application/json 
 
 {
-    "bankCode": "FASI",
-    "fundgateId": "031",
-    "name": "First Allied Savings And Loans"
+    "bankCode": "SSL",
+    "fundgateId": "021",
+    "name": "Sinapi Savings And Loans"
 }
+
+### LIST ALL MERCHANTS
+GET {{url}}
+
+### DELETE MERCHANTS
+GET {{url}}/031/delete

@@ -125,17 +125,17 @@ public class MerchantDAOImpl implements MerchantDAO {
     }
 
     @Override 
-    public void delete(int id) {
+    public void delete(String fundgateId) {
 
         String sql = """
                 DELETE FROM merchants 
-                WHERE merchant_id = ?
+                WHERE fundgate_id = ?
                 """;
 
         try (Connection conn = dataSource.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
-                ps.setInt(1, id);
+                ps.setString(1, fundgateId);
                 ps.executeUpdate();
                
              } catch (SQLException e) {

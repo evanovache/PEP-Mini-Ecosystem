@@ -3,7 +3,9 @@ package com.etz.controller;
 import java.util.List;
 
 import com.etz.dao.MerchantDAO;
+import com.etz.dto.MessageResponse;
 import com.etz.exception.AlreadyExistsException;
+import com.etz.exception.NotFoundException;
 import com.etz.model.Merchant;
 
 import jakarta.inject.Inject;
@@ -11,6 +13,7 @@ import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
@@ -31,9 +34,9 @@ public class MerchantResource {
 
         merchantDAO.add(merchant);
         Merchant m = merchantDAO.getByFundgateId(merchant.getFundgateId());
-
+        MessageResponse message = MessageResponse.merchant("Merchant Added Successfully", m);
         return Response.status(Response.Status.CREATED)
-                       .entity(m)
+                       .entity(message)
                        .build();
     }
 
@@ -43,6 +46,20 @@ public class MerchantResource {
 
         return Response.status(Response.Status.OK)
                        .entity(merchants)
+                       .build();
+    }
+
+    @GET 
+    @Path("/{id}/delete")
+    public Response deleteMerchant(@PathParam("id") String id) {
+        if (!merchantDAO.existsById(id))
+            throw new NotFoundException("Merchant doesn't exist");
+
+        merchantDAO.delete(id);
+        MessageResponse message = MessageResponse.message("Merchant Deleted Successfully");
+
+        return Response.status(Response.Status.OK)
+                       .entity(message)
                        .build();
     }
 }

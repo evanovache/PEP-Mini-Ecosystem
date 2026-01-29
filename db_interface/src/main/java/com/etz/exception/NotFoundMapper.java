@@ -13,7 +13,7 @@ public class NotFoundMapper
     @Override 
     public Response toResponse(NotFoundException e) {
         return Response.status(Response.Status.NOT_FOUND)
-                       .entity(new ErrorResponse("e.getMessage()"))
+                       .entity(new ErrorResponse(e.getMessage()))
                        .build();
     }
 }

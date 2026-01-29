@@ -14,5 +14,5 @@ public interface MerchantDAO {
 
     List<Merchant> listAll();
 
-    void delete(int id);
+    void delete(String fundgateId);
 }

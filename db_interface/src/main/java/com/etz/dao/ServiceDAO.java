@@ -13,4 +13,6 @@ public interface ServiceDAO {
     List<Service> listAll();
 
     List<Service> forMerchant(int id);
+
+    void delete(int id);
 }

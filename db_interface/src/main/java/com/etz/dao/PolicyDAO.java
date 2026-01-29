@@ -8,11 +8,17 @@ public interface PolicyDAO {
     
     void add (Policy policy);
 
-    Policy find(int merchant_id, int service_id);
+    void update(int policy_id, boolean decision);
+
+    boolean getDecision(int policy_id);
+
+    Policy find(int id);
 
     boolean exists(int id);
 
     List<Policy> listAll();
     
     List<Policy> forMerchant(int id);
+
+    void delete (int id);
 }

@@ -116,8 +116,26 @@ public class ServiceDAOImpl implements ServiceDAO {
             }
     }
 
+    @Override 
+    public void delete(int id) {
 
-    public Service mapRow(ResultSet rs) throws SQLException {
+        String sql = """
+                DELETE FROM services
+                WHERE service_id = ?
+                """;
+
+        try(Connection conn = dataSource.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql)) {
+
+                ps.setInt(1, id);
+                ps.executeUpdate();
+
+            } catch (SQLException e) {
+                throw new RuntimeException("Deletion Failed", e);
+        }
+    }
+
+    private Service mapRow(ResultSet rs) throws SQLException {
         Service service = new Service();
         service.setServiceId(rs.getInt("service_id"));
         service.setServiceCode(rs.getString("service_code"));

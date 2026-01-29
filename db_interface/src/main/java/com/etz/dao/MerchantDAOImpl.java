@@ -144,7 +144,7 @@ public class MerchantDAOImpl implements MerchantDAO {
     }
     
     
-    public Merchant map(ResultSet rs) throws SQLException {
+    private Merchant map(ResultSet rs) throws SQLException {
         Merchant merchant = new Merchant();
         merchant.setMerchantId(rs.getInt("merchant_id"));
         merchant.setName(rs.getString("name"));

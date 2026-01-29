@@ -34,11 +34,11 @@ public class Policy {
         this.serviceId = serviceId;
     }
 
-    public boolean isAllowed() {
+    public boolean getIsAllowed() {
         return isAllowed;
     }
 
-    public void setAllowed(boolean isAllowed) {
+    public void setIsAllowed(boolean isAllowed) {
         this.isAllowed = isAllowed;
     }
 

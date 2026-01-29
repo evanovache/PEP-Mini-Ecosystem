@@ -8,7 +8,7 @@ public interface ServiceDAO {
     
     void add (Service service);
 
-    boolean exists(int id);
+    boolean exists(int serviceId);
 
     List<Service> listAll();
 

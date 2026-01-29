@@ -46,19 +46,19 @@ public class MerchantDAOImpl implements MerchantDAO {
 
 
     @Override 
-    public Merchant getById(int id) {
+    public Merchant getByFundgateId(String fundgateId) {
 
         String sql = """
                 SELECT 
                 merchant_id, name, bank_code, fundgate_id, created_at
                 FROM merchants
-                WHERE merchant_id = ?
+                WHERE fundgate_id = ?
                 """;
         
         try (Connection conn = dataSource.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setInt(1, id);
+            ps.setString(1, fundgateId);
 
             try (ResultSet rs = ps.executeQuery()) {
 
@@ -75,18 +75,18 @@ public class MerchantDAOImpl implements MerchantDAO {
 
 
     @Override
-    public boolean existsById(int id) {
+    public boolean existsById(String fundgateId) {
 
         String sql = """
-                SELECT merchant_id
+                SELECT fundgate_id
                 FROM merchants
-                WHERE merchant_id = ?
+                WHERE fundgate_id = ?
                 """;
 
         try (Connection conn = dataSource.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
-                ps.setInt(1, id);
+                ps.setString(1, fundgateId);
                 try (ResultSet rs = ps.executeQuery()) {
                     
                     return rs.next();

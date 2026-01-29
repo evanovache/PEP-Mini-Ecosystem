@@ -8,9 +8,9 @@ public interface MerchantDAO {
     
     void add(Merchant merchant);
 
-    Merchant getById(int id);
+    Merchant getByFundgateId(String fundgateId);
 
-    boolean existsById(int id);
+    boolean existsById(String fundgateId);
 
     List<Merchant> listAll();
 

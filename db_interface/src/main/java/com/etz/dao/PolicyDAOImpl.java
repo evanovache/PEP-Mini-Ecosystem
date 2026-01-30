@@ -103,6 +103,7 @@ public class PolicyDAOImpl implements PolicyDAO {
         String sql = """
                 SELECT policy_id, merchant_id, service_id,
                        is_allowed, created_at
+                FROM policies
                 WHERE policy_id = ?
                 """;
 
@@ -172,7 +173,7 @@ public class PolicyDAOImpl implements PolicyDAO {
     public List<Policy> listAll() {
 
         String sql = """
-                SELECT policy_id, merchant_id, service_id
+                SELECT policy_id, merchant_id, service_id,
                        is_allowed, created_at
                 FROM policies
                 """;
@@ -199,7 +200,7 @@ public class PolicyDAOImpl implements PolicyDAO {
     public List<Policy> forMerchant(int id) {
 
         String sql = """
-                SELECT p.policy_id, p.merchant_id, p.service_id
+                SELECT p.policy_id, p.merchant_id, p.service_id,
                        p.is_allowed, p.created_at
                 FROM policies p
                 WHERE merchant_id = ?

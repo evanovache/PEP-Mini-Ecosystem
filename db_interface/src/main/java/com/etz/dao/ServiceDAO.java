@@ -8,11 +8,13 @@ public interface ServiceDAO {
     
     void add (Service service);
 
-    boolean exists(int serviceId);
+    boolean exists(String serviceCode);
+
+    Service getByCode(String serviceCode);
 
     List<Service> listAll();
 
     List<Service> forMerchant(int id);
 
-    void delete(int id);
+    void delete(String code);
 }

@@ -10,6 +10,7 @@ import com.etz.model.Merchant;
 
 import jakarta.inject.Inject;
 import jakarta.ws.rs.Consumes;
+import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
@@ -27,7 +28,6 @@ public class MerchantResource {
     private MerchantDAO merchantDAO;
 
     @POST
-    @Path("/add")
     public Response addMerchant(Merchant merchant) {
         if (merchantDAO.existsById(merchant.getFundgateId()))
             throw new AlreadyExistsException("Merchant already exists");
@@ -43,14 +43,24 @@ public class MerchantResource {
     @GET
     public Response ListAllMerchants() {
         List<Merchant> merchants = merchantDAO.listAll();
-
+        
         return Response.status(Response.Status.OK)
                        .entity(merchants)
                        .build();
     }
 
     @GET 
-    @Path("/{id}/delete")
+    @Path("/{id}")
+    public Response findMerchant (@PathParam("id") String id) {
+        Merchant merchant = merchantDAO.getByFundgateId(id);
+        return Response.status(Response.Status.OK)
+                       .entity(merchant)
+                       .build();
+    }
+
+
+    @DELETE 
+    @Path("/{id}")
     public Response deleteMerchant(@PathParam("id") String id) {
         if (!merchantDAO.existsById(id))
             throw new NotFoundException("Merchant doesn't exist");

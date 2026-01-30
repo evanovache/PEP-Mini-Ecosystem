@@ -9,6 +9,7 @@ import java.util.List;
 
 import javax.sql.DataSource;
 
+import com.etz.exception.NotFoundException;
 import com.etz.model.Service;
 
 import jakarta.annotation.Resource;
@@ -42,17 +43,17 @@ public class ServiceDAOImpl implements ServiceDAO {
 
 
     @Override 
-    public boolean exists(int serviceId) {
+    public boolean exists(String serviceCode) {
 
         String sql = """
-                SELECT service_id FROM services
-                WHERE service_id = ?
+                SELECT service_code FROM services
+                WHERE service_code = ?
                 """;
 
         try(Connection conn = dataSource.getConnection();
             PreparedStatement ps = conn.prepareStatement(sql)) {
 
-                ps.setInt(1, serviceId);
+                ps.setString(1, serviceCode);
 
                 try (ResultSet rs = ps.executeQuery()) {
                     return rs.next();
@@ -63,6 +64,32 @@ public class ServiceDAOImpl implements ServiceDAO {
     }
 
 
+    @Override 
+    public Service getByCode(String serviceCode) {
+
+        String sql = """
+                SELECT service_id, service_code, description
+                FROM services
+                WHERE service_code = ?
+                """;
+
+        try(Connection conn = dataSource.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql)) {
+                
+                ps.setString(1, serviceCode);
+
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (!rs.next())
+                        throw new NotFoundException("Service doesn't exist");
+                    
+                    return mapRow(rs);
+                }
+            } catch (SQLException e) {
+                throw new RuntimeException("Service lookup failed", e);
+            }
+    }
+
+    
     @Override 
     public List<Service> listAll() {
 
@@ -91,11 +118,10 @@ public class ServiceDAOImpl implements ServiceDAO {
     public List<Service> forMerchant(int id) {
 
         String sql = """
-                SELECT s.service_id, s.service_code, s.descritpion
+                SELECT s.service_id, s.service_code, s.description
                 FROM policies p
                 INNER JOIN services s ON p.service_id = s.service_id 
-                INNER JOIN merchants m ON p.merchant_id = m.merchant_id
-                WHERE merchant_id = ?
+                WHERE p.merchant_id = ?
                 """;
 
         List<Service> services = new ArrayList<>();
@@ -112,22 +138,23 @@ public class ServiceDAOImpl implements ServiceDAO {
                     return services;
                 }
             } catch(SQLException e) {
+                e.printStackTrace();
                 throw new RuntimeException("List Retrieval Failed", e);
             }
     }
 
     @Override 
-    public void delete(int id) {
+    public void delete(String code) {
 
         String sql = """
                 DELETE FROM services
-                WHERE service_id = ?
+                WHERE service_code = ?
                 """;
 
         try(Connection conn = dataSource.getConnection();
             PreparedStatement ps = conn.prepareStatement(sql)) {
 
-                ps.setInt(1, id);
+                ps.setString(1, code);
                 ps.executeUpdate();
 
             } catch (SQLException e) {

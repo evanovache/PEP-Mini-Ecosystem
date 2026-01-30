@@ -1,0 +1,43 @@
+@url = http://localhost:8080/policydb/api/merchants
+@url2 = http://localhost:8080/policydb/api/services
+### ADD MERCHANT
+POST {{url}}
+Content-Type: application/json 
+
+{
+    "bankCode": "YEFM",
+    "fundgateId": "008",
+    "name": "YEF Microfinance"
+}
+
+### LIST ALL MERCHANTS
+GET {{url}}
+
+### FIND MERCHANT
+GET {{url}}/008
+
+### DELETE MERCHANTS
+DELETE {{url}}/055
+
+### ADD SERVICE 
+POST {{url2}}
+Content-Type: application/json 
+
+{
+    "serviceCode" : "VAS",
+    "description" : "Value Added Services"
+}
+
+### LIST ALL SERVICES
+GET {{url2}}
+
+### FIND SERVICE
+GET {{url2}}/VAS
+
+### FIND SERVICES OF MERCHANT 
+GET {{url2}}/merchant/2
+
+### DELETE A SERVICE
+DELETE {{url2}}/1
+
+

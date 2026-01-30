@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,7 +23,7 @@ public class PolicyDAOImpl implements PolicyDAO {
     private DataSource dataSource;
 
     @Override 
-    public void add (Policy policy) {
+    public int add (Policy policy) {
         
         String sql = """
                 INSERT INTO policies (merchant_id, service_id, is_allowed)
@@ -30,12 +31,20 @@ public class PolicyDAOImpl implements PolicyDAO {
                 """;
 
         try(Connection conn = dataSource.getConnection();
-            PreparedStatement ps = conn.prepareStatement(sql)) {
-                
+            PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)
+        ) {
+            
                 ps.setInt(1, policy.getMerchantId());
                 ps.setInt(2, policy.getServiceId());
                 ps.setBoolean(3, policy.getIsAllowed());
                 ps.executeUpdate();
+
+                try(ResultSet rs = ps.getGeneratedKeys()) {
+                    if (rs.next())
+                        return rs.getInt(1);
+
+                    throw new RuntimeException("Failed to return generated key");
+                }
 
             } catch (SQLException e) {
                 throw new RuntimeException("Failed to add policy", e);
@@ -115,7 +124,30 @@ public class PolicyDAOImpl implements PolicyDAO {
 
 
     @Override 
-    public boolean exists(int id) {
+    public boolean exists(int merchantId, int serviceId) {
+
+        String sql = """
+                SELECT policy_id FROM policies
+                WHERE merchant_id = ?
+                AND service_id = ?
+                """;
+
+        try(Connection conn = dataSource.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql)) {
+
+                ps.setInt(1, merchantId);
+                ps.setInt(2, serviceId);
+                try (ResultSet rs = ps.executeQuery()) {
+
+                    return rs.next();
+                }
+            } catch (SQLException e) {
+            throw new RuntimeException("Lookup failed", e);
+        }
+    }
+
+    @Override
+    public boolean existsById(int policyId) {
 
         String sql = """
                 SELECT policy_id FROM policies
@@ -125,7 +157,7 @@ public class PolicyDAOImpl implements PolicyDAO {
         try(Connection conn = dataSource.getConnection();
             PreparedStatement ps = conn.prepareStatement(sql)) {
 
-                ps.setInt(1, id);
+                ps.setInt(1, policyId);
                 try (ResultSet rs = ps.executeQuery()) {
 
                     return rs.next();

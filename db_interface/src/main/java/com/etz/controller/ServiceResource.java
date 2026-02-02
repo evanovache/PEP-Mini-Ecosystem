@@ -33,8 +33,8 @@ public class ServiceResource {
             throw new AlreadyExistsException("Service Already Exists");
 
         serviceDAO.add(service);
-        Service s = serviceDAO.getByCode(service.getServiceCode());
-        MessageResponse message = MessageResponse.service("Service Added Successfully", s);
+        service = serviceDAO.getByCode(service.getServiceCode());
+        MessageResponse message = MessageResponse.service("Service Added Successfully", service);
         return Response.status(Response.Status.CREATED)
                        .entity(message)
                        .build();
@@ -78,9 +78,9 @@ public class ServiceResource {
             throw new NotFoundException("Service doesn't exist");
 
         serviceDAO.delete(code);
-        MessageResponse m = MessageResponse.message("Service deleted successfully");
+        MessageResponse message = MessageResponse.message("Service deleted successfully");
         return Response.status(Response.Status.OK)
-                       .entity(m)
+                       .entity(message)
                        .build();
     }
 }

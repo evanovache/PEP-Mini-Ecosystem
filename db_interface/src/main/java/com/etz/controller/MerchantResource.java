@@ -33,8 +33,8 @@ public class MerchantResource {
             throw new AlreadyExistsException("Merchant already exists");
 
         merchantDAO.add(merchant);
-        Merchant m = merchantDAO.getByFundgateId(merchant.getFundgateId());
-        MessageResponse message = MessageResponse.merchant("Merchant Added Successfully", m);
+        merchant = merchantDAO.getByFundgateId(merchant.getFundgateId());
+        MessageResponse message = MessageResponse.merchant("Merchant Added Successfully", merchant);
         return Response.status(Response.Status.CREATED)
                        .entity(message)
                        .build();

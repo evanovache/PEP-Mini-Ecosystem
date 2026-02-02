@@ -35,28 +35,28 @@ public class PolicyResource {
             throw new AlreadyExistsException("Policy Already Exists");
 
         int id = policyDAO.add(policy);
-        Policy p = policyDAO.find(id);
-        MessageResponse m = MessageResponse.policy("Policy Added Successfully", p);
+        policy = policyDAO.find(id);
+        MessageResponse message = MessageResponse.policy("Policy Added Successfully", policy);
 
         return Response.status(Response.Status.CREATED) 
-                       .entity(m)
+                       .entity(message)
                        .build();
     }
 
     @PATCH 
     public Response setDecision(DecisionRequest request) {
         if (request.getDecision() == policyDAO.getDecision(request.getPolicyId())) {
-            MessageResponse m = MessageResponse.message("Decision is already " + request.getDecision());
+            MessageResponse message = MessageResponse.message("Decision is already " + request.getDecision());
             return Response.status(Response.Status.CONFLICT)
-                           .entity(m)
+                           .entity(message)
                            .build();
         }
         
         policyDAO.update(request.getPolicyId(), request.getDecision());
-        Policy p = policyDAO.find(request.getPolicyId());
-        MessageResponse m = MessageResponse.policy("Decision Updated Successfully", p);
+        Policy policy = policyDAO.find(request.getPolicyId());
+        MessageResponse message = MessageResponse.policy("Decision Updated Successfully", policy);
         return Response.status(Response.Status.OK)
-                       .entity(m)
+                       .entity(message)
                        .build();
     }
 
@@ -93,8 +93,8 @@ public class PolicyResource {
             throw new NotFoundException("Policy Doesn't Exist");
 
         policyDAO.delete(id);
-        MessageResponse m = MessageResponse.message("Policy Deleted Successfully");
+        MessageResponse message = MessageResponse.message("Policy Deleted Successfully");
 
-        return Response.ok(m).build();
+        return Response.ok(message).build();
     }
 }
